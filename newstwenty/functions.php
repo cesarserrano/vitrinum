@@ -16,6 +16,7 @@ if ( ! function_exists( 'newstwenty_enqueue_styles' ) ) :
 		if(is_rtl()){
 		wp_enqueue_style( 'newsup_style_rtl', trailingslashit( get_template_directory_uri() ) . 'style-rtl.css' );
 	    }
+		wp_enqueue_style( 'vitrinum-editorial', get_stylesheet_directory_uri() . '/vitrinum.css', array( 'newstwenty-style', 'bootstrap', 'newstwenty-default-css' ), filemtime( get_stylesheet_directory() . '/vitrinum.css' ) );
 		
 	}
 

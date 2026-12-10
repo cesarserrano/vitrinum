@@ -14,7 +14,7 @@ A versão exata do tema-pai Newsup e a versão efetiva do WordPress em produçã
 
 ## Estrutura
 
-- `newstwenty/`: tema-filho usado pelo site. `front-page.php` implementa a home editorial; os outros tipos de página usam as templates do tema-pai Newsup, salvo overrides futuros.
+- `newstwenty/`: tema-filho usado pelo site. `front-page.php` implementa a home editorial e apresenta os projetos do ecossistema com uma entrada para consultas de projetos sob medida; `single-post.php` aplica a mesma identidade visual aos artigos; `vitrinum.css` contém os estilos editoriais compartilhados; `template-parts/` guarda o cabeçalho e o rodapé usados nas duas experiências. Arquivos de página, tipos de conteúdo personalizados e arquivos de categoria continuam herdando o tema-pai Newsup.
 - `legacy/ghost/`: cópia arquivada do tema Ghost e da logo antiga.
 - `index.html`, `LogoVitrinumQuadrado.jpg` e `vitrinum-538.zip` na raiz: caminhos antigos preservados para compatibilidade. O ZIP é um artefato Ghost legado e não publica o site WordPress atual. A configuração de GitHub Pages está habilitada, por isso o `index.html` e os arquivos da raiz não foram movidos.
 
@@ -27,7 +27,7 @@ Não há etapa de build, npm ou Composer para o tema-filho. Para visualizar alte
 1. Use uma instalação WordPress isolada de produção.
 2. Instale o tema-pai Newsup, que é dependência do tema-filho.
 3. Copie `newstwenty/` para `wp-content/themes/newstwenty/` e ative o tema-filho nessa instalação.
-4. Valide a home e páginas de artigo, já que os artigos herdam o layout do tema-pai.
+4. Valide a home e artigos em desktop e mobile; confira também imagens, blocos Gutenberg, navegação entre artigos e comentários.
 
 Não versione `wp-config.php`, arquivos `.env`, dumps do banco, uploads ou backups. Não altere diretamente a VPS como fluxo de desenvolvimento.
 

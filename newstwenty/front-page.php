@@ -3,293 +3,9 @@
 <head>
 <meta charset="<?php bloginfo('charset'); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>vitrinum</title>
 <?php wp_head(); ?>
 
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#080b0d;color:#f1f1ec}
-body{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
-a{color:inherit;text-decoration:none}
 
-.v-page{
-  min-height:100vh;
-  background:
-    radial-gradient(circle at 72% 25%,rgba(126,231,183,.08),transparent 34%),
-    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
-    #080b0d;
-  background-size:auto,72px 72px,72px 72px,auto;
-}
-
-.v-header{
-  max-width:1180px;
-  margin:0 auto;
-  padding:28px 24px;
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  border-bottom:1px solid rgba(255,255,255,.08);
-}
-
-.v-logo{
-  font-size:26px;
-  letter-spacing:.32em;
-  color:#f1f1ec;
-}
-
-.v-sub{
-  margin-top:6px;
-  font-size:12px;
-  color:#777;
-  letter-spacing:.04em;
-}
-
-.v-nav{
-  display:flex;
-  gap:28px;
-  font-size:12px;
-  color:#aaa;
-}
-
-.v-hero{
-  max-width:1180px;
-  margin:0 auto;
-  padding:64px 16px 90px;
-  display:grid;
-  grid-template-columns:1fr 420px;
-  gap:80px;
-  align-items:center;
-}
-
-.v-label{
-  color:#7ee7b7;
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:.22em;
-}
-
-.v-title{
-  margin:42px 0;
-  font-size:clamp(42px,14vw,72px);
-  line-height:1.02;
-  font-weight:400;
-  letter-spacing:-.08em;
-  color:#6f7472;
-}
-
-.v-title span{
-  color:#7ee7b7;
-}
-
-.v-text{
-  max-width:700px;
-  color:#a1a1aa;
-  font-size:14px;
-  line-height:1.85;
-}
-
-.v-orbit{
-  width:420px;
-  height:420px;
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:50%;
-  position:relative;
-  opacity:.85;
-}
-
-.v-orbit:before,
-.v-orbit:after{
-  content:"";
-  position:absolute;
-  inset:64px;
-  border:1px solid rgba(255,255,255,.07);
-  border-radius:50%;
-}
-
-.v-orbit:after{inset:132px;border-color:rgba(126,231,183,.16)}
-
-.v-center{
-  position:absolute;
-  inset:160px;
-  border:0px solid rgba(255,255,255,.10);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:transparent;
-  overflow:hidden;
-}
-
-.v-center img{
-  width:72%;
-  height:72%;
-  object-fit:contain;
-  opacity:.99;
-}
-
-.v-strip{
-  border-top:1px solid rgba(255,255,255,.08);
-  border-bottom:1px solid rgba(255,255,255,.08);
-  background:rgba(255,255,255,.015);
-}
-
-.v-strip-inner{
-  max-width:1180px;
-  margin:0 auto;
-  padding:34px 24px;
-  display:grid;
-  grid-template-columns:220px 1fr;
-  gap:70px;
-}
-
-.v-small{
-  font-size:12px;
-  color:#777;
-  text-transform:uppercase;
-  letter-spacing:.22em;
-}
-
-.v-strip p{
-  margin:0;
-  max-width:760px;
-  color:#c7c7c7;
-  font-size:18px;
-  line-height:1.7;
-}
-
-.v-section{
-  max-width:1180px;
-  margin:0 auto;
-  padding:90px 24px;
-}
-
-.v-section h2{
-  margin:18px 0 44px;
-  max-width:760px;
-  font-size:30px;
-  line-height:1.12;
-  font-weight:400;
-  letter-spacing:-.05em;
-  color:#d7d7d2;
-}
-
-.v-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-
-.v-card{
-  min-height:auto;
-  padding:22px;
-  border:1px solid rgba(255,255,255,.09);
-  background:rgba(255,255,255,.025);
-  border-radius:22px;
-}
-
-.v-card h3{
-  margin:0 0 12px;
-  font-size:25px;
-  font-weight:400;
-}
-
-.v-card .tag{
-  color:#777;
-  font-size:13px;
-  margin-bottom:42px;
-}
-
-.v-card p{
-  color:#b6b6b0;
-  line-height:1.75;
-  font-size:15px;
-}
-
-.v-featured{
-  margin:24px 0 34px;
-  padding:26px;
-  border:1px solid rgba(126,231,183,.18);
-  background:rgba(126,231,183,.035);
-  border-radius:22px;
-}
-
-.v-featured-label{
-  color:#7ee7b7;
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.22em;
-  margin-bottom:14px;
-}
-
-.v-featured-title{
-  font-size:30px;
-  line-height:1.15;
-  font-weight:400;
-  color:#f1f1ec;
-}
-
-.v-featured-text{
-  margin-top:12px;
-  max-width:720px;
-  color:#999;
-  font-size:14px;
-  line-height:1.7;
-}
-
-.v-readings{
-  display:grid;
-  gap:0;
-  border-top:1px solid rgba(255,255,255,.08);
-}
-
-.v-reading{
-  padding:24px 0;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  display:flex;
-  justify-content:space-between;
-  gap:24px;
-}
-
-.v-reading strong{
-  font-size:21px;
-  font-weight:400;
-  color:#e8e8e3;
-}
-
-.v-reading span{
-  color:#777;
-  font-size:12px;
-}
-
-.v-footer{
-  max-width:1180px;
-  margin:0 auto;
-  padding:46px 24px;
-  border-top:1px solid rgba(255,255,255,.08);
-  color:#777;
-  display:flex;
-  justify-content:space-between;
-  gap:30px;
-}
-
-@media(max-width:820px){
-  .v-nav{display:none}
-  .v-header{padding:24px 18px}
-  .v-logo{font-size:20px}
-  .v-hero{display:block;padding:86px 18px 120px}
-  .v-orbit{display:none}
-  .v-title{font-size:58px}
-  .v-text{font-size:15px}
-  .v-strip-inner{display:block;padding:22px 18px}
-  .v-strip p{margin-top:24px;font-size:16px}
-  .v-section{padding:70px 18px}
-  .v-section h2{font-size:36px}
-  .v-grid{grid-template-columns:1fr}
-  .v-reading{display:block}
-  .v-reading span{display:block;margin-top:10px}
-  .v-footer{display:block;padding:36px 18px}
-}
-</style>
 </head>
 
 <body <?php body_class(); ?>>
@@ -297,18 +13,7 @@ a{color:inherit;text-decoration:none}
 
 <main class="v-page">
 
-<header class="v-header">
-  <a href="<?php echo esc_url(home_url('/')); ?>">
-    <div class="v-logo">vitrinum</div>
-    <div class="v-sub">dados e pensamento.</div>
-  </a>
-
-  <nav class="v-nav">
-    <a href="#leituras">leituras</a>
-    <a href="#projetos">projetos</a>
-    <a href="#metodo">método</a>
-  </nav>
-</header>
+<?php get_template_part( 'template-parts/vitrinum', 'header' ); ?>
 
 <section class="v-hero">
   <div>
@@ -398,15 +103,57 @@ a{color:inherit;text-decoration:none}
 
     <a class="v-card" href="https://mysterionplay.com.br">
       <h3>mysterionplay</h3>
-      <div class="tag">enigmas e observação coletiva</div>
-      <p>Arquivo de mistérios visuais, pistas temporais e padrões de investigação coletiva.</p>
+      <div class="tag">enigmas visuais · imagens com IA</div>
+      <p>Investigações interativas com pistas e imagens produzidas com apoio de inteligência artificial.</p>
     </a>
 
     <a class="v-card" href="https://vitrinedoator.com.br">
       <h3>vitrine do ator</h3>
       <div class="tag">arte, presença e repertório</div>
-      <p>Um projeto dedicado a artistas, obras, trajetórias e memória cultural.</p>
+      <p>Perfis artísticos, agenda cultural e ferramentas editoriais com apoio de inteligência artificial.</p>
     </a>
+
+    <a class="v-card" href="<?php echo esc_url(home_url('/labs/hqc/')); ?>">
+      <h3>hqc</h3>
+      <div class="tag">jogo de estratégia e sistemas</div>
+      <p>Decisões, recursos compartilhados e consequências que se acumulam numa agência de poderes questionáveis.</p>
+    </a>
+
+    <a class="v-card" href="<?php echo esc_url(home_url('/labs/mao-leve/')); ?>">
+      <h3>mão leve</h3>
+      <div class="tag">jogo de cartas para uma pessoa</div>
+      <p>Um jogo de rouba-monte com partidas completas, rivais e regras próprias.</p>
+    </a>
+
+    <div class="v-card">
+      <h3>sonare</h3>
+      <div class="tag">visão computacional para varejo</div>
+      <p>Protótipo de reconhecimento de produtos e leitura de informações em tempo real.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="v-section v-contact">
+  <div class="v-small">projetos sob medida</div>
+  <div class="v-contact-intro">
+    <div>
+      <h2>Tem um processo, dado ou ideia que pode virar ferramenta?</h2>
+      <p>Dados, software e IA devem resolver um problema concreto. Comece com uma conversa de escopo e escolha o próximo passo com clareza.</p>
+    </div>
+  </div>
+  <div class="v-offer-grid">
+    <article class="v-offer">
+      <div class="v-small">sessão de mapeamento</div>
+      <h3>R$ 490</h3>
+      <p>90 minutos para mapear uma rotina da sua operação, avaliar se automação ou IA faz sentido e sair com próximos passos documentados.</p>
+      <a class="v-contact-link" href="https://wisignal.com.br/?servico=sessao-ia#contato">Solicitar horário <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="v-offer">
+      <div class="v-small">dados de produto e operação</div>
+      <h3>Diagnóstico WiSignal</h3>
+      <p>Análise assistida de avaliações de aplicativos ou de uma exportação CSV autorizada, com relatório e revisão humana.</p>
+      <a class="v-contact-link" href="https://wisignal.com.br/?servico=diagnostico-csv#contato">Solicitar proposta <span aria-hidden="true">→</span></a>
+    </article>
   </div>
 </section>
 
@@ -432,17 +179,7 @@ a{color:inherit;text-decoration:none}
   </div>
 </section>
 
-<footer class="v-footer">
-  <div>
-    <div class="v-logo">vitrinum</div>
-    <div class="v-sub">dados e pensamento.</div>
-  </div>
-
-  <p>
-    Não seguimos tendências. Seguimos os dados.
-    O que é menos glamouroso, mas costuma dar menos vergonha depois.
-  </p>
-</footer>
+<?php get_template_part( 'template-parts/vitrinum', 'footer' ); ?>
 
 </main>
 
