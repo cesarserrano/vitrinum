@@ -1,0 +1,10 @@
+# WordPress configuration, secrets, and content
+.env
+.env.*
+wp-config.php
+*.sql
+wp-content/uploads/
+
+# Local and production backups
+*.bak
+*.bak-*
