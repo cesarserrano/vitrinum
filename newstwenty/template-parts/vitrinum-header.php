@@ -7,6 +7,7 @@
   <nav class="v-nav" aria-label="Navegação principal">
     <a href="<?php echo esc_url( home_url( '/#leituras' ) ); ?>">leituras</a>
     <a href="<?php echo esc_url( home_url( '/#projetos' ) ); ?>">projetos</a>
+    <a href="<?php echo esc_url( home_url( '/labs/' ) ); ?>">labs</a>
     <a href="<?php echo esc_url( home_url( '/#metodo' ) ); ?>">método</a>
     <a href="<?php echo esc_url( home_url( '/#contato' ) ); ?>">contato</a>
   </nav>

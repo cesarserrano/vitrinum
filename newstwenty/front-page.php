@@ -119,18 +119,25 @@
       <p>Decisões, recursos compartilhados e consequências que se acumulam numa agência de poderes questionáveis.</p>
     </a>
 
+    <a class="v-card" href="<?php echo esc_url(home_url('/labs/vagas/')); ?>">
+      <h3>radar de vagas</h3>
+      <div class="tag">currículo · busca de vagas · IA</div>
+      <p>Experimento que cruza trajetória profissional e preferências com vagas abertas.</p>
+    </a>
+
     <a class="v-card" href="<?php echo esc_url(home_url('/labs/mao-leve/')); ?>">
       <h3>mão leve</h3>
       <div class="tag">jogo de cartas para uma pessoa</div>
       <p>Um jogo de rouba-monte com partidas completas, rivais e regras próprias.</p>
     </a>
 
-    <div class="v-card">
+    <a class="v-card" href="<?php echo esc_url(home_url('/labs/#sonare')); ?>">
       <h3>sonare</h3>
       <div class="tag">visão computacional para varejo</div>
       <p>Protótipo de reconhecimento de produtos e leitura de informações em tempo real.</p>
-    </div>
+    </a>
   </div>
+  <p><a class="v-contact-link" href="<?php echo esc_url(home_url('/labs/')); ?>">Ver todos os projetos nos Labs <span aria-hidden="true">→</span></a></p>
 </section>
 
 <section id="contato" class="v-section v-contact">
